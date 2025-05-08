@@ -101,3 +101,5 @@ Set up React Router to navigate between Login, Dashboard, Students, and Payments
 
  Theme switch (light/dark)
 
+
+Authentication Rule: This application uses minimal authentication. The login system will eventually connect to the backend to check credentials stored in the database in plain text, with no encryption, hashing, or JWT tokens. The goal is not to secure the app but to enable access-based CRUD operations for a single user (accountant).

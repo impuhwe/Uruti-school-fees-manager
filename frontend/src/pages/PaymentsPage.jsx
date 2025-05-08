@@ -17,9 +17,9 @@ const payments = [
 ];
 
 const statusColors = {
-  Successful: "bg-green-100 text-green-700",
-  Pending: "bg-yellow-100 text-yellow-700",
-  Failed: "bg-red-100 text-red-700",
+  Successful: "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-200",
+  Pending: "bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-200",
+  Failed: "bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-200",
 };
 
 const formatDate = (dateStr) => {
@@ -46,20 +46,20 @@ const PaymentsPage = () => (
       <table className="min-w-full text-left">
         <thead>
           <tr className="bg-gray-50 dark:bg-gray-800">
-            <th className="py-2 px-4 cursor-pointer select-none">Payment ID <span className="text-xs">▲▼</span></th>
-            <th className="py-2 px-4 cursor-pointer select-none">Student Name <span className="text-xs">▲▼</span></th>
-            <th className="py-2 px-4 cursor-pointer select-none">Amount Paid <span className="text-xs">▲▼</span></th>
-            <th className="py-2 px-4 cursor-pointer select-none">Payment Date <span className="text-xs">▲▼</span></th>
-            <th className="py-2 px-4 cursor-pointer select-none">Status <span className="text-xs">▲▼</span></th>
+            <th className="py-2 px-4 text-gray-700 dark:text-gray-200 cursor-pointer select-none">Payment ID <span className="text-xs">▲▼</span></th>
+            <th className="py-2 px-4 text-gray-700 dark:text-gray-200 cursor-pointer select-none">Student Name <span className="text-xs">▲▼</span></th>
+            <th className="py-2 px-4 text-gray-700 dark:text-gray-200 cursor-pointer select-none">Amount Paid <span className="text-xs">▲▼</span></th>
+            <th className="py-2 px-4 text-gray-700 dark:text-gray-200 cursor-pointer select-none">Payment Date <span className="text-xs">▲▼</span></th>
+            <th className="py-2 px-4 text-gray-700 dark:text-gray-200 cursor-pointer select-none">Status <span className="text-xs">▲▼</span></th>
           </tr>
         </thead>
         <tbody>
           {payments.map((payment) => (
             <tr key={payment.id} className="border-b last:border-b-0 border-gray-200 dark:border-gray-700">
-              <td className="py-2 px-4">{payment.id}</td>
-              <td className="py-2 px-4">{payment.name}</td>
-              <td className="py-2 px-4">RWF{payment.amount.toLocaleString()}</td>
-              <td className="py-2 px-4">{formatDate(payment.date)}</td>
+              <td className="py-2 px-4 text-gray-900 dark:text-gray-100">{payment.id}</td>
+              <td className="py-2 px-4 text-gray-900 dark:text-gray-100">{payment.name}</td>
+              <td className="py-2 px-4 text-gray-900 dark:text-gray-100">RWF{payment.amount.toLocaleString()}</td>
+              <td className="py-2 px-4 text-gray-900 dark:text-gray-100">{formatDate(payment.date)}</td>
               <td className="py-2 px-4">
                 <span className={`inline-block px-2 py-1 rounded text-xs font-semibold ${statusColors[payment.status]}`}>{payment.status}</span>
               </td>

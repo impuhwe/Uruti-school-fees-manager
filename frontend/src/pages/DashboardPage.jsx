@@ -5,20 +5,20 @@ const stats = [
   {
     label: "Total Students",
     value: 200,
-    icon: <User className="w-6 h-6 text-blue-500" />,
-    color: "bg-blue-50 text-blue-700",
+    icon: <User className="w-6 h-6 text-blue-500 dark:text-blue-300" />,
+    color: "bg-blue-50 text-blue-700 dark:bg-blue-900 dark:text-blue-200",
   },
   {
     label: "Total Fees Collected",
     value: "RWF2,000,000",
-    icon: <CreditCard className="w-6 h-6 text-green-500" />,
-    color: "bg-green-50 text-green-700",
+    icon: <CreditCard className="w-6 h-6 text-green-500 dark:text-green-300" />,
+    color: "bg-green-50 text-green-700 dark:bg-green-900 dark:text-green-200",
   },
   {
     label: "Pending Payments",
     value: "RWF500,000",
-    icon: <AlertCircle className="w-6 h-6 text-yellow-500" />,
-    color: "bg-yellow-50 text-yellow-700",
+    icon: <AlertCircle className="w-6 h-6 text-yellow-500 dark:text-yellow-300" />,
+    color: "bg-yellow-50 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-200",
   },
 ];
 
@@ -35,7 +35,7 @@ const DashboardPage = () => (
       {stats.map((stat) => (
         <div
           key={stat.label}
-          className={`flex items-center p-5 rounded-lg shadow-sm ${stat.color} dark:bg-gray-800 dark:text-gray-100`}
+          className={`flex items-center p-5 rounded-lg shadow-sm ${stat.color}`}
         >
           <div className="mr-4">{stat.icon}</div>
           <div>
@@ -51,19 +51,19 @@ const DashboardPage = () => (
         <table className="min-w-full text-left">
           <thead>
             <tr className="bg-gray-50 dark:bg-gray-800">
-              <th className="py-2 px-4">Payment ID</th>
-              <th className="py-2 px-4">Student Name</th>
-              <th className="py-2 px-4">Amount</th>
-              <th className="py-2 px-4">Date</th>
+              <th className="py-2 px-4 text-gray-700 dark:text-gray-200">Payment ID</th>
+              <th className="py-2 px-4 text-gray-700 dark:text-gray-200">Student Name</th>
+              <th className="py-2 px-4 text-gray-700 dark:text-gray-200">Amount</th>
+              <th className="py-2 px-4 text-gray-700 dark:text-gray-200">Date</th>
             </tr>
           </thead>
           <tbody>
             {recentPayments.map((p) => (
               <tr key={p.id} className="border-b last:border-b-0 border-gray-200 dark:border-gray-700">
-                <td className="py-2 px-4">{p.id}</td>
-                <td className="py-2 px-4">{p.name}</td>
-                <td className="py-2 px-4">{p.amount}</td>
-                <td className="py-2 px-4">{p.date}</td>
+                <td className="py-2 px-4 text-gray-900 dark:text-gray-100">{p.id}</td>
+                <td className="py-2 px-4 text-gray-900 dark:text-gray-100">{p.name}</td>
+                <td className="py-2 px-4 text-gray-900 dark:text-gray-100">{p.amount}</td>
+                <td className="py-2 px-4 text-gray-900 dark:text-gray-100">{p.date}</td>
               </tr>
             ))}
           </tbody>
