@@ -5,6 +5,7 @@ import DashboardPage from "./pages/DashboardPage";
 import AppShell from "./layouts/AppShell";
 import PaymentsPage from "./pages/PaymentsPage";
 import StudentsPage from "./pages/StudentsPage";
+import EnrollmentsPage from "./pages/EnrollmentsPage";
 import ProtectedRoute from "./routes/ProtectedRoute";
 
 const App = () => {
@@ -17,6 +18,7 @@ const App = () => {
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/students" element={<StudentsPage />} />
         <Route path="/payments" element={<PaymentsPage />} />
+        <Route path="/enrollments" element={<EnrollmentsPage />} />
       </Route>
       {/* Redirect all other routes to login */}
       <Route path="*" element={<Navigate to="/login" replace />} />
